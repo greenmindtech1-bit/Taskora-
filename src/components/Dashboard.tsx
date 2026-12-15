@@ -6,13 +6,13 @@ import Link from "next/link";
 import { BookOpen, Check, CheckCircle2, ChevronDown, Info, Leaf, ListChecks, LogOut, Pencil, Plus, Sprout, Trash2, User, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import Tour from "@/components/Tour";
+import { completionPercent, plural } from "@/lib/validation";
 
 type Item = { id: string; list_id: string; title: string; is_completed: boolean; created_at: string };
 type List = { id: string; name: string; created_at: string; items: Item[] };
 type Modal = "create" | "rename" | "delete" | null;
 
 const byDate = (a: { created_at: string }, b: { created_at: string }) => a.created_at.localeCompare(b.created_at);
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 export default function Dashboard({ userId, email }: { userId: string; email: string }) {
   const router = useRouter();
@@ -66,7 +66,7 @@ export default function Dashboard({ userId, email }: { userId: string; email: st
   const total = selected?.items.length ?? 0;
   const done = selected?.items.filter((i) => i.is_completed).length ?? 0;
   const open = total - done;
-  const percent = total ? Math.round((done / total) * 100) : 0;
+  const percent = completionPercent(done, total);
   const displayName = email.split("@")[0] || "there";
   const initials = displayName.slice(0, 2).toUpperCase();
 

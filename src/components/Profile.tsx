@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { isStrongPassword } from "@/lib/validation";
 
 type Props = { email: string; since: string; lists: number; tasks: number; done: number };
 
@@ -20,7 +21,7 @@ export default function Profile({ email, since, lists, tasks, done }: Props) {
     e.preventDefault();
     setMsg(null);
     if (!pw || !confirm) return setMsg({ ok: false, text: "Please fill in both password fields." });
-    if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw))
+    if (!isStrongPassword(pw))
       return setMsg({ ok: false, text: "Password must be at least 8 characters and include a letter and a number." });
     if (pw !== confirm) return setMsg({ ok: false, text: "Passwords do not match." });
     setBusy(true);

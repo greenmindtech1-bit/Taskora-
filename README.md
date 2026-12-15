@@ -752,3 +752,18 @@ Building practical technology solutions through innovation, creativity and engin
 This project was developed for the ATF Warm-Up Exercise by GreenMind Technologies.
 
 Add an appropriate open-source license if the team decides to distribute the source code under one.
+
+## UI design reference
+
+The interface was built from these design mockups.
+
+![Login and sign-up screens](docs/images/auth-screens.png)
+
+![Dashboard](docs/images/dashboard.png)
+
+## Automated tests
+
+- 
+pm test runs the unit tests (validation rules, progress calculation).
+- GitHub Actions runs typecheck, tests and a production build on every push.
+- 	ests/rls.test.ts is an optional live check that one user cannot read or change another user's data. It is skipped unless RLS_TEST=1 is set.

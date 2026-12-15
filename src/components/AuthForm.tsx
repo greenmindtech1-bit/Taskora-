@@ -6,8 +6,7 @@ import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Lock, LogIn, Mail, UserPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import Logo from "@/components/Logo";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import { isValidEmail, passwordRules } from "@/lib/validation";
 
 function Field(props: {
   id: string; type: "email" | "password"; value: string; placeholder: string;
@@ -65,15 +64,11 @@ export default function AuthForm({ mode, oauthError = false }: { mode: "login" |
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const rules = [
-    { ok: password.length >= 8, label: "At least 8 characters" },
-    { ok: /\d/.test(password), label: "Include a number" },
-    { ok: /[A-Za-z]/.test(password), label: "Include a letter" },
-  ];
+  const rules = passwordRules(password);
 
   function validate(): string {
     if (!email.trim() || !password || (isSignup && !confirm)) return "Please fill in all fields.";
-    if (!EMAIL_RE.test(email.trim())) return "Enter a valid email address.";
+    if (!isValidEmail(email)) return "Enter a valid email address.";
     if (isSignup) {
       if (!rules.every((r) => r.ok)) return "Password must be at least 8 characters and include a letter and a number.";
       if (password !== confirm) return "Passwords do not match.";
